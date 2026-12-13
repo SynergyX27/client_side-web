@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import './construction.css';
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BadgeDollarSign,
   Building2, Camera, Check, ChevronDown, Clock3, FileCheck2, FileText,
@@ -169,7 +170,27 @@ function AboutPage({ setPage }) {
 function App() {
   const [page, setPage] = useState(() => window.location.pathname.replace(/^\//, '').split('/')[0] || 'home');
   useEffect(() => { const onPop = () => setPage(window.location.pathname.replace(/^\//, '').split('/')[0] || 'home'); window.addEventListener('popstate', onPop); return () => window.removeEventListener('popstate', onPop); }, []);
+  if (import.meta.env.VITE_UNDER_CONSTRUCTION) return <UnderConstructionPage/>;
   const validPage = ['services', 'about'].includes(page) ? page : 'home';
   return <div className="site-shell" id="top"><Header page={validPage} setPage={setPage}/>{validPage === 'services' ? <ServicesPage setPage={setPage}/> : validPage === 'about' ? <AboutPage setPage={setPage}/> : <HomePage setPage={setPage}/>}<Footer setPage={setPage}/></div>;
 }
+
+function UnderConstructionPage() {
+  return <main className="construction-page">
+    <div className="construction-glow construction-glow-one"/>
+    <div className="construction-glow construction-glow-two"/>
+    <div className="construction-grid"/>
+    <div className="construction-content">
+      <Brand/>
+      <div className="construction-status"><span/> WEBSITE UPDATE IN PROGRESS</div>
+      <div className="construction-orbit" aria-hidden="true"><div className="construction-orbit-ring"/><div className="construction-orbit-ring ring-two"/><div className="construction-orbit-core"><Workflow size={35}/></div><i className="orbit-point point-one"/><i className="orbit-point point-two"/><i className="orbit-point point-three"/></div>
+      <p className="construction-kicker">A BETTER FIELD SERVICE EXPERIENCE</p>
+      <h1>We’re getting<br/><span>things ready.</span></h1>
+      <p className="construction-copy">relmm is making a few updates. Our team will be back shortly with clearer service information and a smoother way to connect with us.</p>
+      {CONTACT_EMAIL && <div className="construction-contact">Need help now? <a href={`mailto:${CONTACT_EMAIL}`}>Contact our team <ArrowUpRight size={15}/></a></div>}
+      <span className="construction-footnote">LEGAL & PROPERTY FIELD SERVICES · UNITED STATES</span>
+    </div>
+  </main>;
+}
+
 export default App;

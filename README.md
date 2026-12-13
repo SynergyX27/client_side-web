@@ -39,3 +39,5 @@ npm run preview
 ## Deploy on Render
 
 The included `render.yaml` defines a separate Render Static Site, builds `dist`, and rewrites page routes to `index.html`. Connect this project as its own Render service and set `VITE_CONTACT_EMAIL` and `VITE_APP_URL` in the service environment before deployment.
+
+To show the branded maintenance page, add the Render environment variable `under_construction` with value `true`, then trigger a new deploy. Set it to `false` and deploy again to show the full website. Static sites read this setting during the build, so changing the value alone does not update the already-published files. The Vite config accepts `true`, `1`, `yes`, or `on` as enabled values.
