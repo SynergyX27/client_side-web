@@ -10,6 +10,8 @@ A responsive three-page React + Vite website introducing relmm's U.S. legal and 
 
 Original local photographs and SVG artwork are bundled in `public/images`. The hero slider, mobile navigation, FAQ accordions, route transitions, and quote request form are implemented. Motion is reduced for visitors who request reduced motion.
 
+The visual theme follows LegalFlow's light platform UI: cool gray page surfaces, white cards, navy text, and platform blue accents. Purple neon and dark-mode section styling has been replaced across the main site, testimonials, pricing, mobile-app section, footer, and maintenance page.
+
 ## Run locally
 
 1. Install Node.js 22.12 or newer.
