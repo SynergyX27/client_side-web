@@ -77,7 +77,7 @@ function Footer({ setPage }) {
   return <footer className="site-footer"><div className="container footer-main">
     <div><Brand light onNavigate={navigate}/><p>The real estate arm of our firm.<br/>Case details and service work, connected.</p></div>
     <div className="footer-column"><strong>Services</strong><a href="/services" onClick={navigate}>Explore services</a><a href="/#mobile-app" onClick={navigate}>Mobile app</a><a href="/#pricing" onClick={navigate}>Fees & quotes</a></div>
-    <div className="footer-column"><strong>Get in touch</strong><a href="/about#contact" onClick={navigate}>Request a quote</a><a href="/about#faq" onClick={navigate}>FAQs</a><a href={APP_URL}>Client sign in <ArrowUpRight size={13}/></a></div>
+    <div className="footer-column"><strong>Get in touch</strong><a href="/about#contact" onClick={navigate}>Request a quote</a><a href="/about#faq" onClick={navigate}>FAQs</a><a href={APP_URL}>Client sign in <ArrowUpRight size={13}/></a><a href="/privacy">Privacy policy</a></div>
     <a className="back-top" href="#top" aria-label="Back to top"><ArrowDown className="up-arrow" size={17}/></a>
   </div><div className="container footer-bottom"><span>© {new Date().getFullYear()} relmm. All rights reserved.</span><span>Serving legal and property operations across the United States.</span></div></footer>;
 }
